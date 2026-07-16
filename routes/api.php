@@ -45,4 +45,5 @@ Route::middleware([JwtMiddleware::class])->group(function () {
 
     Route::get('users', [UserController::class, 'index']);
     Route::get('users/{user}', [UserController::class, 'show']);
+    Route::post('/admin/retrain-model', [OfficialInformationController::class, 'retrainModel']);
 });

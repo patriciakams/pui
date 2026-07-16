@@ -14,6 +14,7 @@ class OfficialInformation extends Model
         'title',
         'content',
         'source',
+         'image',
         'validation_date',
         'validateur_id',
     ];

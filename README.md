@@ -1,22 +1,22 @@
 # Portail Universitaire Intelligent (PUI)
 
-Application Laravel + React prête pour un portail universitaire intelligent.
+Application Laravel + React prï¿½te pour un portail universitaire intelligent.
 
-## Présentation
+## Prï¿½sentation
 
-PUI est une plateforme API REST sécurisée avec JWT pour la gestion des publications, commentaires, réactions, base officielle et rapports IA factices. Le frontend utilise React + Vite + Tailwind CSS.
+PUI est une plateforme API REST sï¿½curisï¿½e avec JWT pour la gestion des publications, commentaires, rï¿½actions, base officielle et rapports IA factices. Le frontend utilise React + Vite + Tailwind CSS.
 
 ## Technologies
 
 - Backend : Laravel 12 compatible
-- Base de données : MySQL 8
+- Base de donnï¿½es : MySQL 8
 - Frontend : React 19 + Vite + Tailwind CSS
-- Authentification : JWT personnalisé
+- Authentification : JWT personnalisï¿½
 - Architecture : API REST, Repository Pattern, Service Layer Pattern
 
 ## Installation
 
-1. Copier l’environnement :
+1. Copier lï¿½environnement :
    ```bash
    cp .env.example .env
    ```
@@ -29,48 +29,54 @@ PUI est une plateforme API REST sécurisée avec JWT pour la gestion des publicati
    - `DB_PASSWORD`
    - `JWT_SECRET`
 
-3. Installer les dépendances backend :
+3. Installer les dï¿½pendances backend :
    ```bash
    composer install
    ```
 
-4. Installer les dépendances frontend :
+4. Installer les dï¿½pendances frontend :
    ```bash
    npm install
    ```
 
-5. Générer la clé d’application :
+5. Gï¿½nï¿½rer la clï¿½ dï¿½application :
    ```bash
    php artisan key:generate
    ```
 
-6. Exécuter les migrations et les seeders :
+6. Exï¿½cuter les migrations et les seeders :
    ```bash
+   php artisan migrate:fresh --seed
    php artisan migrate --seed
    ```
 
-7. Démarrer le projet :
+7. Dï¿½marrer le projet :
    ```bash
    npm run dev
    php artisan serve
    ```
-
+ php artisan jwt:secret
+ composer require tymon/jwt-auth
+  composer dump-autoload
+  php artisan package:discover
+   php artisan jwt:secret
+    php artisan config:clear
 ## Structure des dossiers
 
-- `app/Enums` : constantes métiers (rôles, statuts, types)
-- `app/Models` : modèles Eloquent
-- `app/Repositories` : accès aux données
-- `app/Services` : logique métier et intégration IA factice
-- `app/Http/Controllers/API` : contrôleurs REST
-- `app/Http/Requests` : validation des requêtes
-- `app/Http/Middleware` : JWT et contrôle des rôles
-- `app/Http/Resources` : transformation des réponses JSON
+- `app/Enums` : constantes mï¿½tiers (rï¿½les, statuts, types)
+- `app/Models` : modï¿½les Eloquent
+- `app/Repositories` : accï¿½s aux donnï¿½es
+- `app/Services` : logique mï¿½tier et intï¿½gration IA factice
+- `app/Http/Controllers/API` : contrï¿½leurs REST
+- `app/Http/Requests` : validation des requï¿½tes
+- `app/Http/Middleware` : JWT et contrï¿½le des rï¿½les
+- `app/Http/Resources` : transformation des rï¿½ponses JSON
 - `database/migrations` : migrations MySQL utf8mb4/InnoDB
 - `database/factories` : factories de seeders
 - `resources/js` : application React
-- `resources/views/app.blade.php` : point d’entrée SPA
+- `resources/views/app.blade.php` : point dï¿½entrï¿½e SPA
 
-## Base de données
+## Base de donnï¿½es
 
 Tables principales :
 
@@ -83,19 +89,19 @@ Tables principales :
 - `notifications`
 - `password_reset_tokens`
 
-Chaque table est configurée en `utf8mb4_unicode_ci` et supporte les clés étrangères.
+Chaque table est configurï¿½e en `utf8mb4_unicode_ci` et supporte les clï¿½s ï¿½trangï¿½res.
 
-## Points d’intégration IA
+## Points dï¿½intï¿½gration IA
 
-L’application comprend un service IA factice (`app/Services/AIService.php`) et la table `ai_reports`.
+Lï¿½application comprend un service IA factice (`app/Services/AIService.php`) et la table `ai_reports`.
 
-Méthodes disponibles :
+Mï¿½thodes disponibles :
 
 - `analyzePublication()`
 - `compareWithOfficialDatabase()`
 - `classifyPublication()`
 
-Ces méthodes retournent des données simulées et peuvent être remplacées ultérieurement par une vraie intégration IA.
+Ces mï¿½thodes retournent des donnï¿½es simulï¿½es et peuvent ï¿½tre remplacï¿½es ultï¿½rieurement par une vraie intï¿½gration IA.
 
 ## Routes API principales
 
@@ -127,7 +133,7 @@ Ces méthodes retournent des données simulées et peuvent être remplacées ultérieu
 - `GET /api/admin/stats`
 - `GET /api/admin/overview`
 
-> Les endpoints `official-information` et `admin/*` sont réservés aux administrateurs.
+> Les endpoints `official-information` et `admin/*` sont rï¿½servï¿½s aux administrateurs.
 
 ## Frontend React
 
@@ -147,6 +153,6 @@ Pages incluses :
 
 ## Notes
 
-- L’intelligence artificielle réelle n’est pas développée.
-- Les modules IA sont prêts à être raccordés.
-- Le projet est structuré pour être maintenable et extensible.
+- Lï¿½intelligence artificielle rï¿½elle nï¿½est pas dï¿½veloppï¿½e.
+- Les modules IA sont prï¿½ts ï¿½ ï¿½tre raccordï¿½s.
+- Le projet est structurï¿½ pour ï¿½tre maintenable et extensible.

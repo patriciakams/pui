@@ -18,7 +18,8 @@ class OfficialInformationRequest extends FormRequest
             'content' => ['required', 'string'],
             'source' => ['nullable', 'string', 'max:255'],
             'validation_date' => ['nullable', 'date'],
-            'validateur_id' => ['required', 'integer', 'exists:users,id'],
+            'validateur_id' => ['nullable'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:4096'],
         ];
     }
 }

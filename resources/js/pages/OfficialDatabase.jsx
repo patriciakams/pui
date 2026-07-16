@@ -5,6 +5,12 @@ export default function OfficialDatabase() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
+const [title, setTitle] = useState('');
+const [content, setContent] = useState('');
+const [source, setSource] = useState('');
+const [validationDate, setValidationDate] = useState('');
+
+
 
   useEffect(() => {
     async function load() {
@@ -15,7 +21,44 @@ export default function OfficialDatabase() {
 
     load();
   }, [query]);
+  async function addInformation() {
 
+    try {
+
+        await fetchJson('/api/official-information', {
+
+            method: 'POST',
+
+            body: JSON.stringify({
+
+                title,
+                content,
+                source,
+                validation_date: validationDate
+
+            })
+
+        });
+
+        alert("Information ajoutée avec succès.");
+
+        setTitle('');
+        setContent('');
+        setSource('');
+        setValidationDate('');
+
+        const payload = await fetchJson(`/api/official-information?search=${encodeURIComponent(query)}&per_page=12`);
+        setItems(payload.data);
+
+    } catch (e) {
+
+        alert(e.message);
+
+    }
+
+}
+
+  
   return (
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -24,6 +67,55 @@ export default function OfficialDatabase() {
             <h2 className="text-xl font-semibold text-slate-900">Base de données officielle</h2>
             <p className="mt-1 text-sm text-slate-500">Consultez les informations validées par les administrateurs.</p>
           </div>
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+
+<h2 className="text-xl font-semibold">
+Ajouter une information officielle
+</h2>
+
+<div className="space-y-4 mt-5">
+
+<input
+className="w-full border rounded p-3"
+placeholder="Titre"
+value={title}
+onChange={(e)=>setTitle(e.target.value)}
+/>
+
+<textarea
+className="w-full border rounded p-3"
+placeholder="Contenu"
+value={content}
+onChange={(e)=>setContent(e.target.value)}
+/>
+
+<input
+className="w-full border rounded p-3"
+placeholder="Source"
+value={source}
+onChange={(e)=>setSource(e.target.value)}
+/>
+
+<input
+type="date"
+className="w-full border rounded p-3"
+value={validationDate}
+onChange={(e)=>setValidationDate(e.target.value)}
+/>
+
+<button
+onClick={addInformation}
+className="bg-blue-600 text-white px-5 py-3 rounded"
+>
+
+Ajouter
+
+</button>
+
+</div>
+
+</div>
+
           <input
             type="search"
             value={query}

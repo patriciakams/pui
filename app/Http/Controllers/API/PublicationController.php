@@ -35,28 +35,27 @@ class PublicationController extends Controller
         ]);
     }
 
-    public function store(PublicationRequest $request): JsonResponse
-    {
-        $data = $this->preparePublicationData($request);
+public function store(PublicationRequest $request): JsonResponse
+{
+    try {
 
-        $publication = $this->service->create($data);
+        $publication = $this->service->create(
+            $this->preparePublicationData($request)
+        );
 
-        return response()->json(new PublicationResource($publication), 201);
+        return response()->json(
+            new PublicationResource($publication),
+            201
+        );
+
+    } catch (\Exception $e) {
+
+        return response()->json([
+            'message' => $e->getMessage()
+        ], 422);
+
     }
-
-    public function show(Publication $publication): JsonResponse
-    {
-        return response()->json(['data' => new PublicationResource($this->service->find($publication->id))]);
-    }
-
-    public function update(PublicationRequest $request, Publication $publication): JsonResponse
-    {
-        $this->authorizeAction($publication->author_id);
-
-        $publication = $this->service->update($publication, $this->preparePublicationData($request, $publication));
-
-        return response()->json(new PublicationResource($publication));
-    }
+}
 
     public function destroy(Publication $publication): JsonResponse
     {

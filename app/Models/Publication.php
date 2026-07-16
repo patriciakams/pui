@@ -23,6 +23,8 @@ class Publication extends Model
         'ai_status',
         'status',
         'published_at',
+        'ai_score',
+        'ai_reason'
     ];
 
     protected $casts = [

@@ -30,22 +30,57 @@ class OfficialInformationController extends Controller
         ]);
     }
 
-    public function store(OfficialInformationRequest $request): JsonResponse
-    {
-        $record = $this->service->create($request->validated());
-        return response()->json(new OfficialInformationResource($record), 201);
+   public function store(OfficialInformationRequest $request): JsonResponse
+{
+    $data = $request->validated();
+
+    $data['validateur_id'] = auth()->id();
+
+    if ($request->hasFile('image')) {
+
+        $data['image'] = $request
+            ->file('image')
+            ->store('official-information', 'public');
+
     }
+
+    $record = $this->service->create($data);
+
+    return response()->json(
+        new OfficialInformationResource($record),
+        201
+    );
+}
 
     public function show(OfficialInformation $official_information): JsonResponse
     {
         return response()->json(['data' => new OfficialInformationResource($this->service->find($official_information->id))]);
     }
 
-    public function update(OfficialInformationRequest $request, OfficialInformation $official_information): JsonResponse
-    {
-        $record = $this->service->update($official_information, $request->validated());
-        return response()->json(new OfficialInformationResource($record));
+    public function update(
+    OfficialInformationRequest $request,
+    OfficialInformation $official_information
+): JsonResponse
+{
+    $data = $request->validated();
+
+    if ($request->hasFile('image')) {
+
+        $data['image'] = $request
+            ->file('image')
+            ->store('official-information', 'public');
+
     }
+
+    $record = $this->service->update(
+        $official_information,
+        $data
+    );
+
+    return response()->json(
+        new OfficialInformationResource($record)
+    );
+}
 
     public function destroy(OfficialInformation $official_information): JsonResponse
     {

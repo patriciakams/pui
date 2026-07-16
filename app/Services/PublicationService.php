@@ -25,31 +25,49 @@ class PublicationService
         return $this->publicationRepository->paginate($filters, $perPage);
     }
 
-    public function create(array $data): Publication
-    {
-        $publication = $this->publicationRepository->create($data);
+  public function create(array $data): Publication
+{
+    // Analyse de la publication par les deux modèles IA
+    $report = $this->aiService->analyzePublication($data);
 
-        $bdoContext = $this->officialInformationRepository->getLatestForAI(20);
-        $report = $this->aiService->analyzePublication($publication->toArray(), $bdoContext);
-
-        $this->aiReportRepository->create([
-            'publication_id' => $publication->id,
-            'score' => $report['score'],
-            'decision' => $report['decision'],
-            'justification' => $report['justification'],
-        ]);
-
-        $publication->update(['ai_status' => $report['decision']]);
-
-        $this->notificationRepository->create([
-            'user_id' => $publication->author_id,
-            'type' => 'publication_validée',
-            'message' => 'Votre publication a été enregistrée et analysée par le service IA.',
-            'payload' => ['publication_id' => $publication->id],
-        ]);
-
-        return $publication;
+    // Si la publication est hors campus, on refuse
+    if ($report['decision'] === 'HORS_CAMPUS') {
+        throw new \Exception("Cette publication ne concerne pas le cadre académique.");
     }
+
+    // Si le modèle n'arrive pas à déterminer le contexte
+    if ($report['decision'] === 'NON_RECONNU') {
+      throw new \Exception("Contenu non reconnu");
+    }
+
+    // Enregistrement du résultat de l'analyse
+    $data['ai_status'] = $report['decision'];
+    $data['ai_score'] = $report['score'];
+    $data['ai_reason'] = $report['justification'];
+
+    // Création de la publication
+    $publication = $this->publicationRepository->create($data);
+
+    // Création du rapport IA
+    $this->aiReportRepository->create([
+        'publication_id' => $publication->id,
+        'score' => $report['score'],
+        'decision' => $report['decision'],
+        'justification' => $report['justification'],
+    ]);
+
+    // Notification à l'utilisateur
+    $this->notificationRepository->create([
+        'user_id' => $publication->author_id,
+        'type' => 'publication_validée',
+        'message' => 'Votre publication a été analysée par le système IA.',
+        'payload' => [
+            'publication_id' => $publication->id,
+        ],
+    ]);
+
+    return $publication;
+}
 
     public function find(int $id): ?Publication
     {

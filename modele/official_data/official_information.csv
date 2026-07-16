@@ -1,0 +1,8 @@
+id,categorie,titre,contenu,date,heure,lieu,montant,source
+1,Inscriptions,Inscriptions Master,"Les inscriptions en Master prennent fin le 10 octobre 2026",10/10/2026,,,,"Scolarité"
+2,Examens,Examens S1,"Les examens du semestre 1 débutent le 12 janvier 2027",12/01/2027,08:00,Amphi 600,,"Département Informatique"
+3,Bourse,Bourse universitaire,"Les demandes de bourse sont ouvertes jusqu'au 30 septembre 2026",30/09/2026,,,,"Service des bourses"
+4,Conférence,Conférence IA,"Une conférence sur l'intelligence artificielle aura lieu le 20 août 2026",20/08/2026,14:00,Salle 15,,"Département Informatique"
+5,Frais,Frais académiques,"Les frais de soutenance sont fixés à 50000 FCFA",,,,"50000","Comptabilité"
+6,Les ,chercheurs présentent ,"leurs travaux dans une revue académique avec des références bibliographiques. Domaine étudié : l'économie",,,,"5","Comptabilité"
+7,cette ,étude scientifique, "analyse les résultats de recherches récentes dans le domaine de l'intelligence artificielle",,,,"10","Informatique"

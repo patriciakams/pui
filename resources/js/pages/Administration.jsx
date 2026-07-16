@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchJson } from '../api/client';
+import axios from 'axios';
 
 export default function Administration() {
   const [overview, setOverview] = useState(null);
@@ -17,11 +18,39 @@ export default function Administration() {
     load();
   }, []);
 
+
+  const retrainModel = async () => {
+
+    try {
+
+        const response = await axios.post('/api/admin/retrain-model');
+
+        alert(response.data.message);
+
+    } catch (e) {
+
+        alert("Erreur lors du réentraînement.");
+
+    }
+
+}
+
+
   return (
+
+    
     <div className="space-y-6">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="text-xl font-semibold text-slate-900">Administration</h2>
         <p className="mt-1 text-sm text-slate-500">Gestion des sources officielles et consultation des rapports IA.</p>
+       <div className="mt-4">
+        <button
+            onClick={retrainModel}
+            className="rounded-xl bg-green-600 px-4 py-2 text-white hover:bg-green-700"
+        >
+            Réentraîner le modèle IA
+        </button>
+    </div>
       </div>
 
       {error && <div className="rounded-3xl border border-red-200 bg-red-50 p-6 text-red-700">{error}</div>}
@@ -60,6 +89,7 @@ export default function Administration() {
                   <span>{item.decision}</span>
                   <span>{item.total}</span>
                 </div>
+                
               ))}
             </div>
           </div>

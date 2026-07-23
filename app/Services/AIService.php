@@ -10,11 +10,12 @@ class AIService
     {
         $texte = trim($publicationData['content']);
 
-        /*
-        |--------------------------------------------------------------------------
-        | ETAPE 1 : Vérification dans la base officielle
-        |--------------------------------------------------------------------------
-        */
+
+        
+    
+        //  Vérification dans la base officielle
+       
+       
 
         $information = OfficialInformation::whereRaw(
             "LOWER(TRIM(content)) = ?",
@@ -31,11 +32,9 @@ class AIService
 
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | ETAPE 2 : Vérification du contexte académique
-        |--------------------------------------------------------------------------
-        */
+       // Vérification du contexte académique
+      
+
 
         $scriptContexte = base_path('modele/datasets/predict_contexte.py');
 
@@ -45,7 +44,14 @@ class AIService
             '" ' .
             escapeshellarg($texte);
 
-        $resultat = trim(shell_exec($commande) ?? '');
+      $resultat = shell_exec($commande) ?? '';
+
+\Log::info("Retour Python brut : [" . $resultat . "]");
+
+$resultat = trim($resultat);
+
+\Log::info("Retour Python après trim : [" . $resultat . "]");
+        
 
         switch ($resultat) {
 
@@ -65,7 +71,7 @@ class AIService
 
                 return [
 
-                    'score' => 100,
+                    'score' =>100,
 
                     'decision' => 'HORS_CAMPUS',
 
@@ -85,7 +91,7 @@ class AIService
 
                 ];
 
-            default:
+           default:
 
                 return [
 
